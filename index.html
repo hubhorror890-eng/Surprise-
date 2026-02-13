@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Jaanu ❤️</title>
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#ff4e8d,#ff9a9e);
+  font-family: Arial, sans-serif;
+  text-align:center;
+  color:white;
+  overflow:hidden;
+}
+
+.box{
+  background:rgba(255,255,255,0.15);
+  padding:40px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  width:85%;
+  max-width:400px;
+  z-index:2;
+}
+
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:#ff2e63;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.hidden{
+  display:none;
+}
+
+img{
+  width:230px;
+  margin-top:20px;
+  border-radius:15px;
+}
+
+h2{
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px white; }
+  to{ text-shadow:0 0 20px pink; }
+}
+
+.heart{
+  position:absolute;
+  color:white;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+</style>
+
+</head>
+<body>
+
+<!-- Romantic Background Music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box">
+
+<!-- PROMISE -->
+<div id="step1">
+  <h2>My Promise To You ❤️</h2>
+  <p>Jaanu, I promise to love you,<br>
+  support you and never leave your side 💍</p>
+  <button onclick="next1()">Next 🤍</button>
+</div>
+
+<!-- KISS (Lips Only) -->
+<div id="step2" class="hidden">
+  <h2>Flying Kiss Just For My Jaanu 💋</h2>
+  <img src="https://media.giphy.com/media/3oz8xKaR836UJOYeOc/giphy.gif">
+  <p>This kiss is only for you 😘💘</p>
+  <button onclick="next2()">Next 🧸</button>
+</div>
+
+<!-- VALENTINE TEDDY -->
+<div id="step3" class="hidden">
+  <h2>Happy Valentine's Day Jaanu 🧸❤️</h2>
+  <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif">
+  <p>You are my forever Valentine 💖</p>
+  <button onclick="next3()">Last Surprise 🤗</button>
+</div>
+
+<!-- HUG (Boy Hugging Girl) -->
+<div id="step4" class="hidden">
+  <h2>Virtual Hug For You 🤗</h2>
+  <img src="https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif">
+  <p>If I was there, I would hug you tight right now ❤️</p>
+</div>
+
+</div>
+
+<script>
+function next1(){
+  document.getElementById("step1").style.display="none";
+  document.getElementById("step2").style.display="block";
+}
+function next2(){
+  document.getElementById("step2").style.display="none";
+  document.getElementById("step3").style.display="block";
+}
+function next3(){
+  document.getElementById("step3").style.display="none";
+  document.getElementById("step4").style.display="block";
+}
+
+setInterval(function(){
+  var heart = document.createElement("div");
+  heart.className="heart";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+10)+"px";
+  heart.innerHTML="💖";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},5000);
+},300);
+</script>
+
+</body>
+</html>
